@@ -94,6 +94,7 @@ const MODS = [
   {id:28,lv:1,icon:"🤖",title:"3대 AI 공식 프롬프트 가이드",sub:"제미나이·클로드·지피티 비교",desc:"Gemini·Claude·GPT 공식 가이드 — 도구는 달라도 문법은 하나입니다",video:"https://youtu.be/GnTkOGyAKWY"},
   {id:29,lv:0,icon:"📊",title:"DART 경쟁사 손익분석",sub:"에이전트 구축 4단계",desc:"공시 자료를 읽는 에이전트를 한 번만 만들어 두는 방법",video:"https://youtu.be/bn_oXJzos60"},
   {id:30,lv:0,icon:"📈",title:"AI로 중장기 경영계획 만들기",sub:"입력 설계가 분석 품질을 결정한다",desc:"모델을 바꾸기 전에 입력을 바꿉니다 — 자료 정리부터 프롬프트 요청서까지",video:"https://youtu.be/gHh1uPF_j9E"},
+  {id:31,lv:0,icon:"🔍",title:"AI 보고서 검증 프로세스",sub:"실무의 병목은 작성이 아니라 검증이다",desc:"AI 차석의 초안을 F.A.C.T 체크와 3대 AI 교차 검증으로 결재 가능한 보고서로 만드는 법"},
 ];
 
 const BADGES = [
@@ -1163,6 +1164,424 @@ function AxCFOMidTermDetail({done,onClose,onComplete}) {
   const pages=[P1,P2,P3,P4,P5,P6,P7,P8,P9,P10,P11,P12,P13,P14,P15];
   return (
     <DetailShell color={co} badge="AX-CFO" title="📈 AI로 중장기 경영계획 만들기" sub="입력 설계가 분석 품질을 결정한다" page={pg} total={total} titles={titles} onClose={onClose} onPrev={()=>setPg(p=>p-1)} onNext={()=>setPg(p=>p+1)} doneEl={<DoneBtn color={co} completed={done.includes(30)} onComplete={()=>onComplete(30)} onClose={onClose} />}>
+      {pages[pg]}
+    </DetailShell>
+  );
+}
+
+// ─── AX-CFO VERIFICATION DETAIL (id=31) ───
+function AxCFOVerifyDetail({done,onClose,onComplete}) {
+  const [pg,setPg]=useState(0);
+  const co=C.lv[0];
+  const cb="#2E5C9E";
+  const titles=["표지","섹션 01","보기 좋다고 진실은 아닙니다","초안은 빨라지고 검증은 무거워졌습니다","섹션 02","네 가지 렌즈로 훑어봅니다","섹션 03","AI가 스스로 약점을 고백하게","한 명의 차석에게만 맡기지 않습니다","보고 전 4단계 필터","공통 핵심 프롬프트 5선","클로드 · 논리 감사관","제미나이 · 팩트체커","코파일럿 · 수치 검증관","섹션 04","재무팀 검증 프로세스","경영기획팀 검증 프로세스","전략기획팀 검증 프로세스","클로징"];
+  const total=titles.length;
+
+  function Navy({children}) {
+    return <div style={{background:"linear-gradient(135deg,#1F2A44 0%,#1A3256 60%,#1F3A6B 100%)",borderRadius:14,padding:"30px 28px",minHeight:300}}>{children}</div>;
+  }
+  function NavyTitle({children,size}) {
+    return <h2 style={{fontSize:size||"2rem",fontWeight:900,color:"#FFFFFF",lineHeight:1.2,margin:"18px 0 8px",fontFamily:"'Pretendard',-apple-system,sans-serif",wordBreak:"keep-all"}}>{children}</h2>;
+  }
+  function NavySub({children}) {
+    return <p style={{color:"#B9C6DC",fontSize:"0.95rem",lineHeight:1.6,wordBreak:"keep-all"}}>{children}</p>;
+  }
+  function BigNo({n}) {
+    return <div style={{fontSize:"3.4rem",fontWeight:800,lineHeight:0.86,letterSpacing:"-0.04em",color:"rgba(255,255,255,.14)"}}>{n}</div>;
+  }
+  function Kicker({children}) {
+    return <div style={{fontSize:"0.72rem",fontWeight:700,letterSpacing:"0.18em",color:"#7FA6DC",textTransform:"uppercase"}}>{children}</div>;
+  }
+  function QuoteBox({children}) {
+    return <div style={{marginTop:26,border:"1px solid rgba(255,255,255,.28)",borderRadius:4,padding:"15px 19px"}}><p style={{fontSize:17,fontWeight:700,lineHeight:1.5,color:"#FFFFFF",wordBreak:"keep-all"}}>{children}</p></div>;
+  }
+
+  function SecIdx({active}) {
+    const items=[{n:"01",nm:"왜 지금 검증인가"},{n:"02",nm:"F.A.C.T 4대 검증 원칙"},{n:"03",nm:"3대 AI 교차 검증법"},{n:"04",nm:"부서별 검증 프로세스"}];
+    return (
+      <div style={{borderTop:"1px solid rgba(255,255,255,.22)"}}>
+        {items.map((it,i)=>(
+          <div key={i} style={{display:"flex",alignItems:"baseline",gap:16,padding:it.n===active?"15px 16px":"15px 4px",borderBottom:"1px solid rgba(255,255,255,.22)",background:it.n===active?cb:"transparent"}}>
+            <span style={{fontSize:13,fontWeight:700,color:it.n===active?"#FFFFFF":"#7FA6DC",letterSpacing:"0.1em",flexShrink:0}}>{it.n}</span>
+            <span style={{fontSize:17,fontWeight:it.n===active?700:600,color:it.n===active?"#FFFFFF":"#C8D4E6",lineHeight:1.35,wordBreak:"keep-all"}}>{it.nm}</span>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  function SecIdxEnd() {
+    const items=[{n:"DRAFT",nm:"주력 AI로 80% 초안을 만든다"},{n:"AUDIT",nm:"다른 AI로 교차 감사한다"},{n:"SIGN",nm:"리더는 핵심 20%만 결재한다"}];
+    return (
+      <div style={{borderTop:"1px solid rgba(255,255,255,.22)"}}>
+        {items.map((it,i)=>(
+          <div key={i} style={{display:"flex",alignItems:"baseline",gap:16,padding:i===1?"15px 16px":"15px 4px",borderBottom:"1px solid rgba(255,255,255,.22)",background:i===1?cb:"transparent"}}>
+            <span style={{fontSize:12,fontWeight:700,color:i===1?"#FFFFFF":"#7FA6DC",letterSpacing:"0.1em",flexShrink:0,minWidth:56}}>{it.n}</span>
+            <span style={{fontSize:16,fontWeight:i===1?700:600,color:i===1?"#FFFFFF":"#C8D4E6",lineHeight:1.35,wordBreak:"keep-all"}}>{it.nm}</span>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  function FlowBox({items}) {
+    return (
+      <div style={{display:"flex",flexDirection:"column",gap:0}}>
+        {items.map((bx,i)=>(
+          <div key={i}>
+            <div style={{border:bx.hl?"2px solid "+cb:"1px solid #D9D9D9",background:"#FFFFFF",padding:"13px 16px"}}>
+              <b style={{display:"block",fontSize:17,fontWeight:700,color:"#1F2A44",lineHeight:1.3}}>{bx.title}</b>
+              <small style={{display:"block",fontSize:14,color:"#595959",lineHeight:1.5,marginTop:4,wordBreak:"keep-all"}}>{bx.sub}</small>
+            </div>
+            {i<items.length-1&&<div style={{height:18,display:"flex",alignItems:"center",justifyContent:"center",color:"#595959",fontSize:15}}>▼</div>}
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  function PromptList({title,items}) {
+    const [open,setOpen]=useState(0);
+    return (
+      <div>
+        {title&&<p style={{color:C.muted,fontSize:"0.66rem",fontWeight:700,letterSpacing:"0.08em",textTransform:"uppercase",marginBottom:6}}>{title}</p>}
+        <div style={{borderRadius:10,overflow:"hidden",border:"1px solid rgba(0,0,0,0.08)"}}>
+          {items.map((it,i)=>(
+            <div key={i} style={{borderTop:i?"1px solid rgba(0,0,0,0.06)":"none",background:i===open?"#F5F8FD":"#fff"}}>
+              <div onClick={()=>setOpen(i)} style={{display:"flex",alignItems:"center",gap:10,padding:"9px 12px",cursor:"pointer"}}>
+                <span style={{background:i===open?cb:"rgba(46,92,158,0.12)",color:i===open?"#fff":cb,fontSize:"0.66rem",fontWeight:800,borderRadius:4,padding:"2px 7px",flexShrink:0}}>{String(i+1).padStart(2,"0")}</span>
+                <span style={{color:C.text,fontSize:"0.78rem",fontWeight:700,lineHeight:1.4,flex:1,wordBreak:"keep-all"}}>{it.t}</span>
+                {it.tag&&<span style={{color:cb,fontSize:"0.64rem",fontWeight:700,flexShrink:0}}>{it.tag}</span>}
+                <span style={{color:C.faint,fontSize:"0.7rem",flexShrink:0}}>{i===open?"▲":"▼"}</span>
+              </div>
+              {i===open&&<div style={{padding:"0 12px 10px"}}><CopyPrompt color={cb} prompt={it.p}/></div>}
+            </div>
+          ))}
+        </div>
+        <SlideCaption>항목을 누르면 프롬프트가 펼쳐지고, 바로 복사할 수 있습니다.</SlideCaption>
+      </div>
+    );
+  }
+
+  const P1=(
+    <Navy><TwoColSlide
+      left={<div>
+        <Kicker>AX PRACTICE · AI REPORT REVIEW</Kicker>
+        <NavyTitle size="2.1rem">AI 차석의 보고서,<br/>어떻게 검증할 것인가</NavyTitle>
+        <NavySub>속도에 속지 않고 품질을 완성하는 리더의 리뷰 프로세스</NavySub>
+        <QuoteBox>실무의 병목은 작성이 아니라 검증으로 넘어왔습니다.</QuoteBox>
+      </div>}
+      right={<SecIdx active={null}/>}
+    /></Navy>
+  );
+
+  const P2=(
+    <Navy><TwoColSlide
+      left={<div>
+        <BigNo n="01"/>
+        <NavyTitle>왜 지금<br/>검증인가</NavyTitle>
+        <NavySub>필요한 역량은 타이핑이 아니라 AI 차석의 보고서를 짚어내는 데스크의 눈입니다.</NavySub>
+      </div>}
+      right={<SecIdx active="01"/>}
+    /></Navy>
+  );
+
+  const P3=(
+    <TwoColSlide
+      left={<div>
+        <SlideTitle>보기 좋다고<br/>진실은 아닙니다</SlideTitle>
+        <SlideSubtitle>유창함의 함정(Fluency Trap)입니다.</SlideSubtitle>
+        <DashBullets color={co} items={["매끄러운 문장","깔끔한 표와 그래프","완벽해 보이는 형식"]}/>
+        <Txt>최신 AI는 문장이 매끄럽고 표와 그래프가 깔끔해 마치 완벽한 보고서처럼 보입니다. 그러나 똑똑한 차석도 가끔 뻔뻔하게 환각을 섞어 보고합니다. 형식이 완성도를 증명해 주지는 않습니다.</Txt>
+        <Callout>시각적으로 보기 좋다고 내용까지 진실인 것은 아닙니다.</Callout>
+      </div>}
+      right={<SpecTable
+        title="보이는 것 vs 확인해야 할 것"
+        headers={["보이는 것","확인해야 할 것"]}
+        rows={[["정돈된 수치","출처가 실제 존재하는가"],["자신 있는 문장","근거가 있는 주장인가"],["인용된 판례 · 규정","현재 유효한 원문인가"],["깔끔한 결론","지시한 목적에 답하는가"]]}
+        highlights={[{row:0,col:1}]}
+        color={cb}
+      />}
+    />
+  );
+
+  const P4=(
+    <TwoColSlide
+      left={<div>
+        <SlideTitle>초안은 빨라지고<br/>검증은 무거워졌습니다</SlideTitle>
+        <SlideSubtitle>98% 자동화의 역설과 80:20 법칙입니다.</SlideSubtitle>
+        <DashBullets color={co} items={["초안 작성 시간 90% 감소","교묘한 오류 탐지 부담 증가","성패는 마지막 20%"]}/>
+        <Txt>근거 없는 수치, 존재하지 않는 판례와 규정, 맥락 이탈은 눈에 잘 띄지 않습니다. AI 차석이 80%의 초안을 만들어 오면, 나머지 20%의 사실 검증과 비즈니스 맥락 부여가 결과물의 성패와 조직의 리스크를 결정합니다.</Txt>
+        <Callout>리더의 일은 작성이 아니라 결재 전 검증입니다.</Callout>
+      </div>}
+      right={<FlowBox items={[
+        {title:"AI 차석 · 80% 초안",sub:"구조와 문장과 표를 빠르게 만듭니다",hl:false},
+        {title:"숨은 오류",sub:"근거 없는 수치 · 가짜 출처 · 맥락 이탈",hl:false},
+        {title:"리더 · 20% 검증",sub:"사실 확인과 비즈니스 맥락을 더합니다",hl:true},
+        {title:"결재 가능한 보고서",sub:"속도와 품질을 동시에 확보합니다",hl:false},
+      ]}/>}
+    />
+  );
+
+  const P5=(
+    <Navy><TwoColSlide
+      left={<div>
+        <BigNo n="02"/>
+        <NavyTitle>F.A.C.T<br/>4대 검증 원칙</NavyTitle>
+        <NavySub>AI가 초안을 가져오면 네 가지 렌즈로 훑어봅니다.</NavySub>
+      </div>}
+      right={<SecIdx active="02"/>}
+    /></Navy>
+  );
+
+  const P6=(
+    <TwoColSlide
+      left={<div>
+        <SlideTitle>네 가지 렌즈로<br/>훑어봅니다</SlideTitle>
+        <SlideSubtitle>Fact · Alignment · Consistency · Tone &amp; Security</SlideSubtitle>
+        <DashBullets color={co} items={["수치와 출처가 실재하는가","지시한 목적에 맞는가","표와 결론이 일치하는가","대외비와 어조는 안전한가"]}/>
+        <Txt>네 가지를 순서대로 보면 놓치는 곳이 줄어듭니다. 특히 표의 수치는 하락했는데 본문은 성장세로 해석하는 식의 앞뒤 모순은 AI 초안에서 자주 나오는 오류입니다.</Txt>
+        <Callout>체크리스트가 있으면 검증은 감이 아니라 절차가 됩니다.</Callout>
+      </div>}
+      right={<SpecTable
+        title="F.A.C.T 체크"
+        headers={["검증 영역","리더의 체크포인트","주요 오류 유형"]}
+        rows={[["Fact · 사실 수치","통계 · 법령 · 날짜 · 고유명사가 실제 존재하는가","지어낸 출처, 과거 데이터 혼용"],["Alignment · 의도 맥락","지시 목적과 보고 대상 눈높이에 맞는가","핵심을 벗어난 동문서답형 요약"],["Consistency · 논리","앞단 표와 뒷단 결론이 모순되지 않는가","수치는 하락, 본문은 성장세"],["Tone & Security","대외비가 없고 공식 어조에 맞는가","고객사 실명 · 미공개 단가, 번역투"]]}
+        highlights={[{row:2,col:2}]}
+        color={cb}
+      />}
+    />
+  );
+
+  const P7=(
+    <Navy><TwoColSlide
+      left={<div>
+        <BigNo n="03"/>
+        <NavyTitle>3대 AI<br/>교차 검증법</NavyTitle>
+        <NavySub>작성자와 검토자의 역할을 나누면 사람의 피로도가 줄어듭니다.</NavySub>
+      </div>}
+      right={<SecIdx active="03"/>}
+    /></Navy>
+  );
+
+  const P8=(
+    <TwoColSlide
+      left={<div>
+        <SlideTitle>AI가 스스로<br/>약점을 고백하게</SlideTitle>
+        <SlideSubtitle>정답을 묻지 말고 근거를 요구합니다.</SlideSubtitle>
+        <DashBullets color={co} items={["① 역질문 검증법","② 원문 대조 하이라이팅","③ 이종 AI 교차 검증"]}/>
+        <Txt>초안을 받은 뒤 추측으로 채운 부분을 스스로 짚게 하면 환각이 먼저 드러납니다. 긴 계약서나 시장조사 보고서를 요약시킬 때는 각 항목에 원문 위치를 강제로 달게 해서, 원문에 없는 내용이 끼어들 틈을 막습니다.</Txt>
+        <Callout>모른다고 말하게 만드는 것도 프롬프트의 역할입니다.</Callout>
+      </div>}
+      right={<SpecTable
+        title="세 가지 추천 검증 기법"
+        headers={["기법","실행 방법"]}
+        rows={[["역질문 검증 (Reverse-Questioning)","사실 확인이 필요하거나 추측한 부분 3가지를 솔직하게 짚게 한다"],["원문 대조 (Source Grounding)","요약 항목마다 원문 페이지와 문단을 괄호로 달고, 원문에 없는 내용은 추론 금지"],["이종 AI 교차 (Cross-Checking)","성격이 다른 AI끼리 서로의 결과물을 감수하게 한다"]]}
+        highlights={[{row:2,col:1}]}
+        color={cb}
+      />}
+    />
+  );
+
+  const P9=(
+    <TwoColSlide
+      left={<div>
+        <SlideTitle>한 명의 차석에게만<br/>맡기지 않습니다</SlideTitle>
+        <SlideSubtitle>도구마다 강점이 다르므로 검토 역할을 나눕니다.</SlideSubtitle>
+        <DashBullets color={co} items={["논리 · 문맥은 클로드","최신 팩트는 제미나이","엑셀 수치는 코파일럿"]}/>
+        <Txt>같은 AI에게 다시 검토를 맡기면 같은 실수를 반복합니다. 한 도구로 초안을 만들고, 성격이 다른 도구에게 감사를 맡기는 것이 가장 추천하는 실무 기법입니다.</Txt>
+        <Callout>작성한 AI와 검토하는 AI는 달라야 합니다.</Callout>
+      </div>}
+      right={<SpecTable
+        title="3대 AI 도구별 검토 역할"
+        headers={["도구","역할","이럴 때 맡깁니다"]}
+        rows={[["🟣 클로드","논리 · 문맥 감사관","기획서 · 계약 검토안의 허점과 모호한 표현"],["🔵 제미나이","실시간 팩트체커","시장 수치 · 법규 · 정책을 최신 자료와 대조"],["🟢 코파일럿","수치 정합성 검증관","엑셀 수식 · 이상치 · 사내 양식 대조"]]}
+        highlights={[{row:0,col:1},{row:1,col:1},{row:2,col:1}]}
+        color={cb}
+      />}
+    />
+  );
+
+  const P10=(
+    <TwoColSlide
+      left={<div>
+        <SlideTitle>보고 전<br/>4단계 필터</SlideTitle>
+        <SlideSubtitle>팀원이 초안을 만든 뒤 반드시 거치는 표준 흐름입니다.</SlideSubtitle>
+        <DashBullets color={co} items={["초안은 가안일 뿐","자가 감수로 1차 제거","이종 AI로 정밀 감사","리더는 핵심만 결재"]}/>
+        <Txt>1단계 결과물은 그대로 결재에 올리지 않습니다. 작성한 AI가 스스로 약점을 고백하게 한 뒤, 성격이 다른 AI에게 넘겨 정밀 감사를 받고, 리더는 핵심 수치 3개와 사내 보안과 비즈니스 맥락만 확인합니다.</Txt>
+        <Callout>리더가 직접 보는 것은 핵심 수치 3개와 대외비 여부입니다.</Callout>
+      </div>}
+      right={<FlowBox items={[
+        {title:"STEP 1 · 초안 생성",sub:"주력 AI로 보고서 · 기획안 초안 작성 (80%)",hl:false},
+        {title:"STEP 2 · AI 1차 자동 감수",sub:"작성한 AI가 약점과 추측 부분을 고백",hl:false},
+        {title:"STEP 3 · 이종 AI 교차 리뷰",sub:"수치는 코파일럿 · 팩트는 제미나이 · 논리는 클로드",hl:true},
+        {title:"STEP 4 · 리더 최종 결재",sub:"핵심 수치 3개 · 보안 · 맥락만 확인 후 승인 (20%)",hl:false},
+      ]}/>}
+    />
+  );
+
+  const P11=(
+    <TwoColSlide
+      left={<div>
+        <SlideTitle>공통 핵심<br/>프롬프트 5선</SlideTitle>
+        <SlideSubtitle>어떤 AI를 쓰든 초안을 받은 직후 꼬리 질문으로 던집니다.</SlideSubtitle>
+        <DashBullets color={co} items={["환각 탐지","왜곡 방지","모순 제거","유출 차단","맥락 확인"]}/>
+        <Txt>다섯 개의 꼬리 질문만으로도 검증 시간을 절반 이하로 줄일 수 있습니다. 순서대로 던지면 F.A.C.T 네 가지 렌즈를 모두 한 번씩 거치게 됩니다.</Txt>
+        <Callout>초안을 받으면 바로 이 다섯 줄을 던지십시오.</Callout>
+      </div>}
+      right={<PromptList title="공통 핵심 프롬프트" items={[
+        {t:"자기 약점 고백",tag:"환각 탐지",p:`방금 네가 작성한 초안에서 ① 사실 확인(팩트체크)이 반드시 필요한 부분, ② 명확한 근거 없이 네가 추론해서 채워 넣은 부분, ③ 해석이 분분할 수 있는 모호한 표현을 각각 3가지씩 솔직하게 짚어줘.`},
+        {t:"원문 근거 강제 매핑",tag:"왜곡 방지",p:`위 요약본의 모든 문장 끝에, 내가 제공한 원문 자료의 [몇 페이지 / 어느 문단]에서 가져온 내용인지 출처 태그를 달아줘. 원문에 명시되지 않은 내용은 단 한 줄도 남기지 말고 삭제해.`},
+        {t:"표-본문 논리 일관성 대조",tag:"모순 제거",p:`보고서 상단의 데이터 표(수치)와 하단의 핵심 요약(텍스트) 사이에 수치 불일치, 단위 오류, 혹은 해석상 모순(예: 수치는 감소했는데 긍정적으로 서술)이 있는지 전수 대조해서 표로 보고해.`},
+        {t:"기밀 · 보안 리스크 필터링",tag:"유출 차단",p:`이 문서를 외부 기관이나 협력사에 발송한다고 가정할 때, 유출되면 안 되는 기업 기밀(내부 단가, 미공개 전략, 개인정보, 특정 임직원 실명 등)이 포함되어 있는지 스캔하고 마스킹([비공개]) 처리할 부분을 찾아줘.`},
+        {t:"두괄식 결론 및 누락 점검",tag:"맥락 확인",p:`의사결정권자(임원) 입장에서 이 보고서를 읽었을 때 '그래서 결론이 무엇이고, 우리에게 어떤 리스크가 있는가?'에 대한 답이 명확한가? 핵심 질문에 답하지 못하고 겉도는 문단을 찾아 수정해 줘.`},
+      ]}/>}
+    />
+  );
+
+  const P12=(
+    <TwoColSlide
+      left={<div>
+        <SlideTitle>🟣 클로드<br/>꼼꼼한 논리 감사관</SlideTitle>
+        <SlideSubtitle>긴 문맥 파악과 비판적 사고가 강점입니다.</SlideSubtitle>
+        <DashBullets color={co} items={["기획서 논리 허점","임원 예상 질문","계약서 독소조항"]}/>
+        <Txt>제미나이나 코파일럿이 만든 기획서와 계약 검토안과 이메일을 클로드에 붙여넣고, 가장 까다로운 감사팀장의 역할을 맡겨 적대적 리뷰(Red Teaming)를 시킵니다.</Txt>
+        <Callout>칭찬이 아니라 반박을 요구하십시오.</Callout>
+      </div>}
+      right={<PromptList title="클로드 특화 리뷰 프롬프트" items={[
+        {t:"까다로운 감사팀장 빙의",tag:"적대적 리뷰",p:`너는 우리 회사의 가장 깐깐한 감사팀장이자 재무 전문가야. 첨부한 기획안의 논리적 허점, 예산 과다 책정 의심 구간, 실행 시 부딪힐 현장 리스크 5가지를 날카롭게 비판하고 보완책을 요구해.`},
+        {t:"임원 보고 예상 질문(Q&A) 추출",p:`이 보고서를 본부장님께 보고할 때, 가장 먼저 나올 법한 날카로운 반박 질문 5가지를 뽑아줘. 각 질문마다 현재 보고서 내용 중 공격받기 쉬운 약점이 무엇인지 함께 지적해.`},
+        {t:"계약서 · 협약서 독소조항 스캔",p:`제공한 계약서 초안에서 우리 회사에 일방적으로 불리한 조항(손해배상 한도, 계약 해지 조건, 지체상금, 지식재산권 귀속)을 모두 찾아내고, 표준 계약서 수준으로 수정할 문구를 제안해.`},
+        {t:"문맥 흐름 및 군더더기 제거",p:`전체 문서의 논리 전개(배경 → 현황 → 문제점 → 대책)가 매끄럽게 이어지는지 검토해 줘. 앞뒤 문맥이 끊기거나 같은 말을 반복하는 비효율적인 문단을 찾아 30% 더 간결하게 다듬어.`},
+        {t:"사내 공식 보고서 톤앤매너 교정",p:`이 초안에서 AI 특유의 번역투 표현, 과장된 형용사('혁신적인', '압도적인' 등), 근거 없는 낙관론을 모두 걷어내고, 대기업 전략기획실 보고서 수준의 객관적이고 절제된 비즈니스 문체로 고쳐줘.`},
+      ]}/>}
+    />
+  );
+
+  const P13=(
+    <TwoColSlide
+      left={<div>
+        <SlideTitle>🔵 제미나이<br/>실시간 팩트체커</SlideTitle>
+        <SlideSubtitle>구글 검색 대조와 대용량 원문 교차 분석이 강점입니다.</SlideSubtitle>
+        <DashBullets color={co} items={["최신 공식 자료 대조","구버전 데이터 탐지","원문 vs 요약 누락"]}/>
+        <Txt>다른 AI가 작성한 시장 동향, 경쟁사 뉴스, 법규와 정책 보고서를 넣고 판정 결과를 일치, 수정 필요, 확인 불가로 나눈 표로 받습니다. 수십 장짜리 원본 PDF와 요약본을 함께 올려 빠진 리스크 조항도 찾게 합니다.</Txt>
+        <Callout>판정 결과는 반드시 표로 받으십시오.</Callout>
+      </div>}
+      right={<PromptList title="제미나이 특화 리뷰 프롬프트" items={[
+        {t:"구글 실시간 검색 기반 팩트체크",p:`이 보고서에 인용된 시장 규모, 경쟁사 실적, 정부 정책 발표일, 관련 법령 조항이 최신 공식 자료와 일치하는지 구글 검색으로 교차 검증해 줘. 결과를 [항목 / 보고서 내용 / 실제 팩트 / 판정(일치·오류·확인불가)] 표로 정리해.`},
+        {t:"구버전 데이터 및 시차 오류 탐지",p:`보고서에 쓰인 통계와 규제 기준 중 현재 시점(2026년 기준)에서 이미 개정되었거나 철 지난 과거 데이터(예: 2~3년 전 수치)가 섞여 있는지 모두 찾아내서 최신 기준으로 업데이트해.`},
+        {t:"원문 PDF vs 요약본 누락 검증",p:`첨부한 50페이지짜리 원본 보고서와 내가 작성한 2페이지 요약본을 대조해 줘. 원본에서 강조한 핵심 리스크나 예외 조항 중 요약본에 실수로 누락된 중요 정보가 있다면 빠짐없이 찾아내.`},
+        {t:"다수 문서 간 데이터 충돌 확인",p:`함께 올린 3개의 참고 자료(회의록, 시장조사서, 재무제표) 간에 서로 숫자가 다르거나 일정이 엇갈리는 부분이 있는지 찾아내고, 어떤 문서를 기준으로 통일해야 할지 정리해.`},
+        {t:"업계 동향 편향성(Bias) 검증",p:`이 시장 분석 초안이 특정 기술이나 긍정적 전망에만 치우쳐 있지 않은지 검증해 줘. 구글 검색을 통해 현재 업계에서 제기되는 반대 의견이나 실패 사례, 부정적 뉴스 3가지를 찾아 균형을 맞춰줘.`},
+      ]}/>}
+    />
+  );
+
+  const P14=(
+    <TwoColSlide
+      left={<div>
+        <SlideTitle>🟢 코파일럿<br/>수치 정합성 검증관</SlideTitle>
+        <SlideSubtitle>MS 오피스와 직접 연동되는 것이 강점입니다.</SlideSubtitle>
+        <DashBullets color={co} items={["수식 오류 · 하드코딩","±30% 이상치","사내 양식 · 용어 통일"]}/>
+        <Txt>정리된 엑셀 시트를 열고 깨진 수식과 수기로 덮어쓴 셀과 합계가 맞지 않는 항목을 찾게 합니다. 지난 분기 보고서와 메일 히스토리를 참조시키면 용어와 KPI 기준이 달라진 곳, 빠진 지시사항도 잡아냅니다.</Txt>
+        <Callout>숫자는 사람이 아니라 시트가 먼저 검증하게 하십시오.</Callout>
+      </div>}
+      right={<PromptList title="코파일럿 특화 리뷰 프롬프트" items={[
+        {t:"엑셀 수식 오류 및 하드코딩 탐지",p:`현재 열린 엑셀 시트에서 수식(SUM, VLOOKUP 등)이 깨졌거나 오류가 난 셀, 그리고 계산식이 들어가야 할 자리에 숫자가 수기로 직접 입력(하드코딩)된 셀을 모두 찾아내 목록으로 알려줘.`},
+        {t:"이상치(Outlier) 및 급변 데이터 스크리닝",p:`이 실적 데이터 표에서 전월 또는 전년 동기 대비 증감률이 ±30% 이상 급변한 항목, 합계 금액이 세부 항목의 합과 일치하지 않는 행을 모두 찾아 원인을 점검할 수 있게 정리해 줘.`},
+        {t:"과거 보고서 양식 · 용어 통일성 대조",p:`우리 팀의 지난 분기 보고서 파일과 현재 작성 중인 워드/PPT 초안을 비교해 줘. 부서명, 프로젝트 공식 명칭, KPI 산출 기준이 기존 사내 기준과 다르게 쓰인 부분을 모두 찾아내.`},
+        {t:"PPT 장표 간 수치 · 메시지 불일치",p:`이 파워포인트 전체 슬라이드를 검토해서, ① 요약 슬라이드(Executive Summary)의 숫자와 본문 상세 슬라이드의 숫자가 다른 곳, ② 그래프 막대 길이와 표시된 수치가 어긋난 곳을 모두 찾아줘.`},
+        {t:"이메일 기반 지시사항 누락 체크",p:`최근 한 달간 이 프로젝트와 관련해 주고받은 팀 내 이메일 스레드와 현재 보고서 초안을 비교해 줘. 지시사항이나 고객사 요청사항 중 보고서에 반영되지 않고 빠진 항목이 있는지 체크해.`},
+      ]}/>}
+    />
+  );
+
+  const P15=(
+    <Navy><TwoColSlide
+      left={<div>
+        <BigNo n="04"/>
+        <NavyTitle>부서별<br/>검증 프로세스</NavyTitle>
+        <NavySub>재무팀 · 경영기획팀 · 전략기획팀이 바로 쓰는 표준 가이드입니다.</NavySub>
+      </div>}
+      right={<SecIdx active="04"/>}
+    /></Navy>
+  );
+
+  const P16=(
+    <TwoColSlide
+      left={<div>
+        <SlideTitle>재무팀<br/>결산 · 세무 검증</SlideTitle>
+        <SlideSubtitle>단 1원의 오차나 세법 위반도 허용되지 않습니다.</SlideSubtitle>
+        <FlowBox items={[
+          {title:"1단계 · 수치 · 수식 무결성 (Copilot)",sub:"수식 깨짐 · 하드코딩 · 내부거래 제거 누락 스캔",hl:false},
+          {title:"2단계 · 세법 · 회계기준 대조 (Gemini)",sub:"최신 세법 개정사항과 K-IFRS 부합 여부 확인",hl:true},
+          {title:"3단계 · 주석 일관성 리뷰 (Claude)",sub:"재무제표 본문 숫자와 주석 서술의 불일치 필터링",hl:false},
+        ]}/>
+        <Callout>재무팀의 생명은 절대 정합성입니다.</Callout>
+      </div>}
+      right={<PromptList title="재무팀 실전 검증 프롬프트" items={[
+        {t:"연결결산 내부거래 제거 검증",tag:"코파일럿",p:`현재 열린 연결결산 정산표 시트에서 ① 자회사별 합계와 연결 조정 후 잔액의 차대변 불일치 항목, ② 수식이 깨졌거나 숫자가 수기(하드코딩)로 덮어씌워진 셀, ③ 관계사 간 채권·채무 및 매출·매입 내부거래 상계 누락 의심 항목을 모두 찾아 목록으로 보고해.`},
+        {t:"세무조정계산서 최신 세법 · 한도 팩트체크",tag:"제미나이",p:`첨부한 세무조정계산서 초안의 주요 손금불산입·익금산입 항목(접대비, 업무용승용차, 기부금, 대손충당금 등)에 적용된 세무조정 한도 및 세율이 2026년 귀속 최신 법인세법 개정 기준과 일치하는지 구글 검색으로 교차 검증해 줘. 오류가 있거나 구버전 기준이 적용된 항목을 표로 정리해.`},
+        {t:"재무제표 본문 vs 주석 수치 모순 감사",tag:"클로드",p:`재무상태표·손익계산서 초안과 주석 설명 텍스트를 대조해 줘. 본문 표에 기재된 금액·증감률과 주석에 서술된 금액·변동 사유가 서로 다르거나, 전기 대비 변동 폭이 큰데 주석 설명이 누락된 항목 5가지를 찾아내.`},
+      ]}/>}
+    />
+  );
+
+  const P17=(
+    <TwoColSlide
+      left={<div>
+        <SlideTitle>경영기획팀<br/>손익 · 정책 검증</SlideTitle>
+        <SlideSubtitle>실적 변동의 인과관계와 정책의 실질 영향을 짚습니다.</SlideSubtitle>
+        <FlowBox items={[
+          {title:"1단계 · 손익 차이 원인 (Copilot)",sub:"Plan vs Actual, 원가 · 판관비 급변 항목 원인 검증",hl:false},
+          {title:"2단계 · 정책 · 법령 원문 (Gemini)",sub:"보도자료 · 입법예고 원문과 시행 시기 · 대상 대조",hl:false},
+          {title:"3단계 · 경영진 보고 논리 (Claude)",sub:"현상 나열이 아닌 손익 방어 액션플랜 연결성 감사",hl:true},
+        ]}/>
+        <Callout>숫자 나열이 아니라 다음 분기의 행동을 보고하십시오.</Callout>
+      </div>}
+      right={<PromptList title="경영기획팀 실전 검증 프롬프트" items={[
+        {t:"월간 · 분기 손익 차이 분석 검증",tag:"코파일럿",p:`손익보고서 엑셀 데이터와 보고서 본문을 대조해 줘. ① 매출총이익률 및 영업이익률 변동 원인으로 서술된 '원재료 단가 상승'이나 '판관비 증가' 수치가 실제 계정별 원장 증감액과 정확히 일치하는지 검증하고, ② 일회성 요인과 경상적 요인이 혼재되어 왜곡된 부분이 있는지 찾아내.`},
+        {t:"유관산업 정책 · 규제 원문 대조",tag:"제미나이",p:`이 정책 검토 보고서에 언급된 정부 지원사업, 보조금 요건, 환경·산업 규제 개정안의 내용을 최신 관계부처 공식 보도자료 및 법령 정보와 대조해 줘. 특히 시행일, 지원 한도, 우리 업종(제조/소재 등)의 예외 조항 중 AI가 잘못 해석했거나 누락한 부분을 [보고서 내용 / 공식 팩트 / 리스크] 표로 정리해.`},
+        {t:"CEO · 임원 보고 대비 송곳 질문",tag:"클로드",p:`너는 우리 회사의 CFO이자 COO야. 이 월간 손익 및 정책 대응 보고서를 읽고, '숫자 나열 말고 그래서 다음 분기 적자 방어를 위해 당장 무엇을 줄이고 무엇을 늘릴 것인가?'라는 관점에서 논리가 빈약한 대목과 예상 반박 질문 5가지를 뽑아줘.`},
+      ]}/>}
+    />
+  );
+
+  const P18=(
+    <TwoColSlide
+      left={<div>
+        <SlideTitle>전략기획팀<br/>신사업 · 투자 검증</SlideTitle>
+        <SlideSubtitle>장밋빛 낙관론과 재무 가정의 현실성을 경계합니다.</SlideSubtitle>
+        <FlowBox items={[
+          {title:"1단계 · 시장 · 경쟁 팩트체크 (Gemini)",sub:"TAM/SAM/SOM 출처 신빙성과 경쟁사 실패 사례 검색",hl:false},
+          {title:"2단계 · 투자 타당성 민감도 (Copilot)",sub:"낙관적 성장률 · 원가율 가정과 수식 오류 점검",hl:false},
+          {title:"3단계 · 적대적 투자심의 (Claude)",sub:"투심위 시각에서 치명적 결함과 Exit 리스크 감사",hl:true},
+        ]}/>
+        <Callout>투자 보류 사유를 먼저 찾아야 투자가 단단해집니다.</Callout>
+      </div>}
+      right={<PromptList title="전략기획팀 실전 검증 프롬프트" items={[
+        {t:"시장 규모 · 경쟁 환경 편향성 검증",tag:"제미나이",p:`이 신규 사업 기획안에 인용된 시장 성장률(CAGR)과 시장 규모 수치가 공신력 있는 기관의 최신 데이터인지 검증해 줘. 또한, 본문에 빠진 경쟁사의 유사 신사업 실패 사례, 규제 장벽, 대체재 위협 등 부정적 시장 시그널 3가지를 구글 검색으로 찾아 균형 있게 보완해 줘.`},
+        {t:"재무 모델(DCF · IRR) 가정 검증",tag:"코파일럿",p:`투자검토용 추정 손익 및 현금흐름 엑셀 모델을 검토해 줘. ① 초기 3개년 매출 성장률과 영업이익률 가정이 업계 평균 대비 비현실적으로 높게 설정된 구간, ② 운전자본(재고·매출채권) 및 CAPEX(설비투자) 반영이 누락되어 현금흐름이 과대계상된 셀, ③ 할인율(WACC) 수식 오류를 모두 찾아내.`},
+        {t:"투자심의위원회 적대적 리스크 감사",tag:"클로드",p:`너는 가장 보수적인 투자심의위원회 위원이야. 이 투자검토 보고서를 읽고 투자를 보류해야 할 치명적인 이유 5가지를 찾아내. 특히 ① 핵심 가정(Key Assumption)이 틀어졌을 때의 최악 시나리오(Worst Case), ② 경쟁사의 모방 가능성, ③ 투자 회수(Exit) 및 손절 기준의 모호함을 날카롭게 비판해 줘.`},
+      ]}/>}
+    />
+  );
+
+  const P19=(
+    <Navy><TwoColSlide
+      left={<div>
+        <Kicker>ONE POINT LESSON</Kicker>
+        <NavyTitle>AI 초안은<br/>의심부터 하십시오</NavyTitle>
+        <NavySub>반드시 다른 AI로 교차 감사를 거친 뒤 보고합니다.</NavySub>
+        <QuoteBox>이 원칙 하나만 세워도 보고서의 품질이 달라집니다.</QuoteBox>
+      </div>}
+      right={<SecIdxEnd/>}
+    /></Navy>
+  );
+
+  const pages=[P1,P2,P3,P4,P5,P6,P7,P8,P9,P10,P11,P12,P13,P14,P15,P16,P17,P18,P19];
+  return (
+    <DetailShell color={co} badge="AX-CFO" title="🔍 AI 보고서 검증 프로세스" sub="실무의 병목은 작성이 아니라 검증이다" page={pg} total={total} titles={titles} onClose={onClose} onPrev={()=>setPg(p=>p-1)} onNext={()=>setPg(p=>p+1)} doneEl={<DoneBtn color={co} completed={done.includes(31)} onComplete={()=>onComplete(31)} onClose={onClose} />}>
       {pages[pg]}
     </DetailShell>
   );
@@ -5704,6 +6123,7 @@ function ModModal({mod,done,onClose,onComplete}) {
   if (mod.id===28) return <L1AIGuideDetail done={done} onClose={onClose} onComplete={onComplete} />;
   if (mod.id===29) return <DartCFODetail done={done} onClose={onClose} onComplete={onComplete} />;
   if (mod.id===30) return <AxCFOMidTermDetail done={done} onClose={onClose} onComplete={onComplete} />;
+  if (mod.id===31) return <AxCFOVerifyDetail done={done} onClose={onClose} onComplete={onComplete} />;
 
   return <GenericModal mod={mod} done={done} onClose={onClose} onComplete={onComplete} />;
 }
@@ -9685,6 +10105,17 @@ function Learning({done,openMod,go}) {
                 <div style={{color:"rgba(255,255,255,0.65)",fontSize:12,lineHeight:1.5}}>자료 정리 → 채팅창 분리 → 프롬프트 요청서</div>
                 {midMod.video&&<div style={{marginTop:6}}><a href={midMod.video} target="_blank" rel="noopener noreferrer" onClick={e=>e.stopPropagation()} style={{display:"inline-flex",alignItems:"center",gap:3,background:"rgba(255,255,255,0.15)",border:"1px solid rgba(255,255,255,0.35)",borderRadius:5,padding:"2px 7px",color:"rgba(255,255,255,0.9)",fontSize:10,fontWeight:700,textDecoration:"none"}}>▶ 강의영상</a></div>}
                 <div style={{marginTop:6,color:"rgba(255,255,255,0.9)",fontWeight:900,fontSize:13}}>{done.includes(30)?"✅ 완료":"바로 가기 →"}</div>
+              </div>
+            </div>);})()}
+            {(()=>{const verMod=MODS.find(m=>m.id===31);return verMod&&(
+            <div onClick={()=>openMod(verMod)} className="mc" style={{background:"linear-gradient(135deg,#1F2A44 0%,#1A3256 40%,#274F86 100%)",border:"none",borderRadius:13,padding:"20px 22px",cursor:"pointer",display:"flex",alignItems:"center",gap:18,boxShadow:"0 4px 18px rgba(31,42,68,0.22)"}}>
+              <div style={{fontSize:36,flexShrink:0}}>🔍</div>
+              <div style={{flex:1,minWidth:0}}>
+                <div style={{color:"rgba(255,255,255,0.7)",fontSize:10,fontWeight:700,letterSpacing:"0.08em",textTransform:"uppercase",marginBottom:4}}>AI REPORT REVIEW</div>
+                <div style={{color:"#fff",fontWeight:900,fontSize:"1rem",marginBottom:4,lineHeight:1.3}}>AI 차석의 보고서, 어떻게 검증할 것인가</div>
+                <div style={{color:"rgba(255,255,255,0.65)",fontSize:12,lineHeight:1.5}}>F.A.C.T 체크 → 3대 AI 교차 검증 → 부서별 프롬프트</div>
+                {verMod.video&&<div style={{marginTop:6}}><a href={verMod.video} target="_blank" rel="noopener noreferrer" onClick={e=>e.stopPropagation()} style={{display:"inline-flex",alignItems:"center",gap:3,background:"rgba(255,255,255,0.15)",border:"1px solid rgba(255,255,255,0.35)",borderRadius:5,padding:"2px 7px",color:"rgba(255,255,255,0.9)",fontSize:10,fontWeight:700,textDecoration:"none"}}>▶ 강의영상</a></div>}
+                <div style={{marginTop:6,color:"rgba(255,255,255,0.9)",fontWeight:900,fontSize:13}}>{done.includes(31)?"✅ 완료":"바로 가기 →"}</div>
               </div>
             </div>);})()}
           </div>
